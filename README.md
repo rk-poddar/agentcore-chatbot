@@ -1,6 +1,6 @@
 # AgentCore Chatbot
 
-A Python chatbot project structured around specialized agents and orchestration.
+A Bedrock AgentCore chatbot powered by a Strands agent.
 
 ## Project Structure
 
@@ -13,16 +13,36 @@ A Python chatbot project structured around specialized agents and orchestration.
 
 ## Getting Started
 
-Create a virtual environment and install project dependencies:
+Use Python 3.10 or newer, create a virtual environment, and install the dependencies:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 ```
 
-Run the application:
+Configure AWS credentials and enable access to the Bedrock model:
+
+```bash
+aws configure
+```
+
+Start the AgentCore server:
 
 ```bash
 python src/main.py
+```
+
+The server listens on port `8080`. Send a prompt to the `/invocations` endpoint:
+
+```bash
+curl -X POST http://localhost:8080/invocations \
+  -H "Content-Type: application/json" \
+  -d '{"prompt":"Hello, introduce yourself"}'
+```
+
+The Strands agent uses `us.amazon.nova-pro-v1:0` by default. Override it with:
+
+```bash
+export BEDROCK_MODEL_ID="your-bedrock-model-id"
 ```
